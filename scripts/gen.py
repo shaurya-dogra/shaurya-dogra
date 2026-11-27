@@ -186,6 +186,54 @@ def agents_orbit(phase):
     return L
 
 
+def glasses():
+    L = []
+    for sx in (-0.55, 0.55):
+        L.append(circle((sx, 0, 0), 0.42, "z", 28, rz=0.3))
+        L.append(circle((sx, 0, 0.02), 0.36, "z", 24, rz=0.25))
+    L.append([(-0.13, 0.08, 0), (-0.05, 0.13, 0), (0.05, 0.13, 0), (0.13, 0.08, 0)])
+    for sx in (-0.97, 0.97):
+        L.append([(sx, 0.12, 0), (sx * 1.02, 0.12, -1.3), (sx * 0.95, -0.12, -1.6)])
+    L += box((0.9, 0.18, 0.04), 0.1, 0.1, 0.1)                   # camera
+    L.append(circle((0.9, 0.18, 0.1), 0.035, "z", 8))
+    L += box((-0.9, 0.18, 0.04), 0.06, 0.06, 0.06)               # led
+    return L
+
+
+def stereo_rig():
+    L = []
+    L.append(circle((0, 0, -0.2), 0.95, "y", 32, rz=1.15))          # head strap
+    L.append(circle((0, 0.15, -0.2), 0.95, "y", 32, rz=1.15))
+    a = []
+    for j in range(17):                                              # top strap
+        t = math.pi * j / 16
+        a.append((0, 0.15 + 0.75 * math.sin(t), -0.2 + 1.15 * math.cos(t)))
+    L.append(a)
+    L += box((0, 0.1, 1.05), 1.1, 0.3, 0.26)                         # stereo bar
+    for sx in (-0.36, 0.36):
+        L.append(circle((sx, 0.1, 1.19), 0.1, "z", 14))
+        L.append(circle((sx, 0.1, 1.19), 0.05, "z", 10))
+    L += box((0, 0.1, -1.38), 0.5, 0.36, 0.2)                        # compute pack
+    L.append([(0.25, 0.1, -1.28), (0.6, 0.1, -0.9)])                 # cable
+    return L
+
+
+def drone():
+    L = []
+    L += box((0, 0, 0), 0.5, 0.16, 0.62)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            tip = (sx * 0.95, 0.04, sz * 0.95)
+            L.append([(sx * 0.2, 0.02, sz * 0.25), tip])
+            L.append([tip, (tip[0], 0.14, tip[2])])
+            L.append(circle((tip[0], 0.16, tip[2]), 0.42, "y", 24))
+            L.append([(tip[0] - 0.36, 0.16, tip[2] + 0.06), (tip[0] + 0.36, 0.16, tip[2] - 0.06)])
+            L.append([(sx * 0.18, -0.08, sz * 0.2), (sx * 0.26, -0.42, sz * 0.28)])
+    L += box((0, -0.2, 0.3), 0.2, 0.18, 0.18)                        # gimbal cam
+    L.append(circle((0, -0.2, 0.4), 0.05, "z", 10))
+    return L
+
+
 # ----------------------------------------------------------------- themes
 SANS = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace"
@@ -272,12 +320,12 @@ def hero(theme):
 <rect width="{W}" height="{H}" fill="{t['bg']}"/>
 {"".join(frames)}
 <rect width="{W}" height="{H}" fill="url(#fd)"/>
-<text x="48" y="104" font-family="{MONO}" font-size="13" fill="{t['ter']}" letter-spacing="1.2">PHYSICAL AI · ROBOTICS · WEARABLES</text>
+<text x="48" y="104" font-family="{MONO}" font-size="13" fill="{t['ter']}" letter-spacing="1.2">PHYSICAL AI · ROBOTICS · COMPUTER VISION</text>
 <text x="46" y="166" font-family="{SANS}" font-size="56" font-weight="600" letter-spacing="-1.2" fill="{t['text']}">Shaurya Dogra</text>
 <text x="48" y="208" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">I build robots and wearables</text>
 <text x="48" y="238" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">that work outside the lab.</text>
 <circle cx="52" cy="290" r="3.5" fill="{ACCENT}"/>
-<text x="64" y="294" font-family="{MONO}" font-size="13" fill="{t['ter']}">now: vision-only rover navigation</text>
+<text x="64" y="294" font-family="{MONO}" font-size="13" fill="{t['ter']}">computer engineering · AIT Pune</text>
 </g>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{t['line']}"/>
 </svg>'''
@@ -288,7 +336,7 @@ def hero(theme):
 def tile(theme, name, title, lines, meta, model, yaw=0.7, pitch=-0.35, scale=70, now=False):
     t = THEMES[theme]
     W, H = 410, 220
-    mesh = to_path(center_y(model), yaw, pitch, 350, 178, scale)
+    mesh = to_path(center_y(model), yaw, pitch, 338, 158, scale)
     body = "".join(f'<text x="28" y="{96 + k * 24}" font-family="{SANS}" font-size="16" fill="{t["sub"]}">{ln}</text>'
                    for k, ln in enumerate(lines))
     dot = (f'<circle cx="{W - 32}" cy="42" r="3.5" fill="{ACCENT}"/>'
@@ -314,15 +362,15 @@ if __name__ == "__main__":
             os.remove(os.path.join(OUT, f))
     for th in THEMES:
         hero(th)
-        tile(th, "rover", "Vision-only rover",
-             ["One RGB camera. No lidar, no GPS.", "Builds a costmap and drives it."],
-             "PyTorch · OpenCV", rover(), scale=62, now=True)
-        tile(th, "hardhat", "Hard-hat safety copilot",
-             ["A head-mounted camera that flags", "site hazards and remembers them."],
-             "YOLO · pose · RAG", hardhat(), scale=48, pitch=-0.5)
-        tile(th, "pendant", "Audio pendant",
-             ["ESP32 and a mic around your neck.", "Speech in, searchable notes out."],
-             "ESP32 · UDP · ASR", pendant(), scale=52, pitch=-0.2)
-        tile(th, "vault", "TrustVault",
-             ["Milestone escrow where agents", "review the work before payout."],
-             "TypeScript · agents", vault() + agents_orbit(0.8), scale=44, pitch=-0.4)
+        tile(th, "rover", "Your Bot, Our Navigation",
+             ["Outdoor UGV autonomy with no GPS", "and no lidar. Camera to costmap."],
+             "ORB-SLAM3 · ROS 2 · Orin", rover(), scale=54)
+        tile(th, "glasses", "RayCon",
+             ["Smart glasses that watch for PPE,", "hazards and falls on site."],
+             "YOLO · RAG · STT/TTS", glasses(), scale=62, pitch=-0.3, yaw=0.9)
+        tile(th, "rig", "Egocentric capture rig",
+             ["Stereo-depth wearable that turns", "first-person video into datasets."],
+             "stereo · pose · LeRobot", stereo_rig(), scale=46, pitch=-0.4, yaw=0.5)
+        tile(th, "drone", "Drone video to 3D",
+             ["One flight, no ground control.", "Georeferenced, metric 3D models."],
+             "Pi3X · Sim(3) · Poisson", drone(), scale=54, pitch=-0.45, yaw=0.4)
