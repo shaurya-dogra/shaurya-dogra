@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"/>
-  <img src="assets/hero-dark.svg" width="100%" alt="Shaurya Dogra. I solve difficult problems from AI to hardware."/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=2"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg?v=2"/>
+  <img src="assets/hero-dark.svg?v=2" width="100%" alt="Shaurya Dogra. I solve difficult problems from AI to hardware."/>
 </picture>
 
 Computer engineering student working on physical AI. I build systems that have to make sense of the real world: a UGV that navigates without GPS or lidar, smart glasses that keep construction crews safe, a wearable rig that turns first-person video into robot training data, and a pipeline that turns one drone flight into a georeferenced 3D model.
