@@ -12,7 +12,7 @@
 <text x="48" y="208" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" letter-spacing="-0.3" fill="#8b949e">I build robots and wearables</text>
 <text x="48" y="238" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" letter-spacing="-0.3" fill="#8b949e">that work outside the lab.</text>
 <circle cx="52" cy="290" r="3.5" fill="#ff6a2b"/>
-<text x="64" y="294" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#565e68">computer engineering · AIT Pune</text>
+<text x="64" y="294" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#565e68">computer engineering student</text>
 </g>
 <rect x=".5" y=".5" width="829" height="339" rx="12" fill="none" stroke="#21262d"/>
 </svg>

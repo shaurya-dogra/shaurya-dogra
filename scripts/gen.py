@@ -343,7 +343,7 @@ def hero(theme):
 <text x="48" y="208" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">I build robots and wearables</text>
 <text x="48" y="238" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">that work outside the lab.</text>
 <circle cx="52" cy="290" r="3.5" fill="{ACCENT}"/>
-<text x="64" y="294" font-family="{MONO}" font-size="13" fill="{t['ter']}">computer engineering · AIT Pune</text>
+<text x="64" y="294" font-family="{MONO}" font-size="13" fill="{t['ter']}">computer engineering student</text>
 </g>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{t['line']}"/>
 </svg>'''

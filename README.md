@@ -4,7 +4,7 @@
   <img src="assets/hero-dark.svg" width="100%" alt="Shaurya Dogra. I build robots and wearables that work outside the lab."/>
 </picture>
 
-Computer engineering student at Army Institute of Technology, Pune, and a physical AI intern. I build systems that have to make sense of the real world: a UGV that navigates without GPS or lidar, smart glasses that keep construction crews safe, a wearable rig that turns first-person video into robot training data, and a pipeline that turns one drone flight into a georeferenced 3D model.
+Computer engineering student and physical AI intern. I build systems that have to make sense of the real world: a UGV that navigates without GPS or lidar, smart glasses that keep construction crews safe, a wearable rig that turns first-person video into robot training data, and a pipeline that turns one drone flight into a georeferenced 3D model.
 
 ## Work
 
