@@ -379,7 +379,7 @@ if __name__ == "__main__":
         if f.endswith(".svg"):
             os.remove(os.path.join(OUT, f))
     for th in THEMES:
-        hero(th)
+        pass  # banner now rendered by splat_banner.py
         tile(th, "rover", "Your Bot, Our Navigation",
              ["Outdoor UGV autonomy with no GPS", "and no lidar. Camera to costmap."],
              "ORB-SLAM3 · ROS 2 · Orin", rover(), scale=54)
