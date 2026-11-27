@@ -347,7 +347,7 @@ def hero(theme):
 </g>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{t['line']}"/>
 </svg>'''
-    write(f"hero-{theme}.svg", svg)
+    write(f"banner-{theme}.svg", svg)
 
 
 # ----------------------------------------------------------------- project tiles
