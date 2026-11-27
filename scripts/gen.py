@@ -234,6 +234,24 @@ def drone():
     return L
 
 
+def weave():
+    L = []
+    for k, y in enumerate((-0.55, -0.05, 0.45)):              # stacked DB disks
+        L.append(circle((0, y, 0), 0.7, "y", 28))
+        L.append(circle((0, y + 0.32, 0), 0.7, "y", 28))
+        for a in range(0, 360, 90):
+            r = math.radians(a + 45)
+            L.append([(0.7 * math.cos(r), y, 0.7 * math.sin(r)), (0.7 * math.cos(r), y + 0.32, 0.7 * math.sin(r))])
+    nodes = [(1.5, 1.2, 0.3), (-1.4, 1.1, -0.4), (0.2, 1.5, -1.3), (1.2, 0.2, -1.2), (-1.3, 0.0, 1.0)]
+    for n in nodes:                                            # agent nodes
+        s_ = 0.1
+        L += box(n, s_ * 2, s_ * 2, s_ * 2)
+        L.append([n, (0, 0.77, 0)])
+    L.append([nodes[0], nodes[2]])
+    L.append([nodes[1], nodes[2]])
+    return L
+
+
 # ----------------------------------------------------------------- themes
 SANS = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace"
@@ -374,3 +392,9 @@ if __name__ == "__main__":
         tile(th, "drone", "Drone video to 3D",
              ["One flight, no ground control.", "Georeferenced, metric 3D models."],
              "Pi3X · Sim(3) · Poisson", drone(), scale=54, pitch=-0.45, yaw=0.4)
+        tile(th, "vault", "TrustVault",
+             ["Milestone escrow where AI agents", "check the work before payout."],
+             "agents · escrow · TypeScript", vault() + agents_orbit(0.8), scale=40, pitch=-0.4)
+        tile(th, "weave", "Weave",
+             ["One English prompt in. A live,", "self-updating database and API out."],
+             "multi-agent · REST", weave(), scale=42, pitch=-0.35, yaw=0.6)
