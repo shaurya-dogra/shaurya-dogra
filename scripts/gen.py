@@ -329,7 +329,7 @@ def hero(theme):
            f".po{{stroke:{ACCENT};stroke-width:2.6;stroke-linecap:round}}"
            f".w{{fill:none;stroke:{t['text']};stroke-width:1;stroke-linejoin:round}}"
            f".fv{{fill:none;stroke:{ACCENT};stroke-width:1;stroke-dasharray:3 4;opacity:.5}}")
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Shaurya Dogra. I build robots and wearables that work outside the lab.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Shaurya Dogra. I solve difficult problems from AI to hardware.">
 <title>Shaurya Dogra</title>
 <defs><linearGradient id="fd" x1="0" x2="1"><stop offset=".38" stop-color="{t['bg']}"/><stop offset=".62" stop-color="{t['bg']}" stop-opacity="0"/></linearGradient>
 <clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath></defs>
@@ -340,8 +340,8 @@ def hero(theme):
 <rect width="{W}" height="{H}" fill="url(#fd)"/>
 <text x="48" y="104" font-family="{MONO}" font-size="13" fill="{t['ter']}" letter-spacing="1.2">PHYSICAL AI · ROBOTICS · COMPUTER VISION</text>
 <text x="46" y="166" font-family="{SANS}" font-size="56" font-weight="600" letter-spacing="-1.2" fill="{t['text']}">Shaurya Dogra</text>
-<text x="48" y="208" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">I build robots and wearables</text>
-<text x="48" y="238" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">that work outside the lab.</text>
+<text x="48" y="208" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">I solve difficult problems</text>
+<text x="48" y="238" font-family="{SANS}" font-size="22" letter-spacing="-0.3" fill="{t['sub']}">from AI to hardware.</text>
 <circle cx="52" cy="290" r="3.5" fill="{ACCENT}"/>
 <text x="64" y="294" font-family="{MONO}" font-size="13" fill="{t['ter']}">computer engineering student</text>
 </g>
