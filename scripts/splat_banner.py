@@ -21,7 +21,7 @@ W, H = OUT_W * SS, OUT_H * SS
 U = W / 830                     # layout unit -> pixels
 FRAMES, MS = 96, 75
 VOXEL = 0.045
-RADIUS = 4.2
+RADIUS = 3.8
 
 THEMES = {
     "dark": dict(bg=(13, 17, 23), text=(230, 237, 243), sub=(139, 148, 158), ter=(110, 118, 129), line=(33, 38, 45)),
@@ -33,33 +33,55 @@ SANS = "/System/Library/Fonts/SFNS.ttf"
 MONO = "/System/Library/Fonts/SFNSMono.ttf"
 
 
+# Focus region: the train is the long raised strip. Dots are fine inside it
+# (so it reads clearly) and get coarser with distance (so the ground and the
+# edges show the splat structure).
+LEVELS = [0.018, 0.03, 0.045, 0.065]       # voxel size per level
+FILL = [0.72, 0.5, 0.42, 0.38]
+DIM = [0.0, 0.25, 0.45, 0.65]           # mix toward background per level           # dot radius / voxel size per level
+AXIS = np.array([0.89, 0.45])            # train's long axis in xz (from a top-down view)
+CENTER = np.array([0.2, -0.25])
+HALF_LEN, HALF_W = 3.9, 0.72
+
+
 def load(path):
     d = np.fromfile(path, dtype=np.uint8).reshape(-1, 32)
     pos = d[:, :12].copy().view(np.float32).reshape(-1, 3).astype(np.float64)
     rgba = d[:, 24:28].astype(np.float64)
-    keep = rgba[:, 3] > 110
-    pos, rgba = pos[keep], rgba[keep]
-    c = np.median(pos, axis=0)
-    pos -= c
-    near = np.linalg.norm(pos, axis=1) < RADIUS
-    pos, rgb = pos[near], rgba[near, :3]
+    pos -= np.median(pos[rgba[:, 3] > 110], axis=0)
+    near = (np.linalg.norm(pos, axis=1) < RADIUS) & (rgba[:, 3] > 40)
+    pos, rgb, alpha = pos[near], rgba[near, :3], rgba[near, 3]
     pos[:, 1] *= -1                                   # splat files are y-down
-    # voxel-average: one dot per occupied cell, colour = mean colour
-    key = np.floor(pos / VOXEL).astype(np.int64)
-    _, inv, cnt = np.unique(key, axis=0, return_inverse=True, return_counts=True)
-    inv = inv.ravel()
-    sel = cnt[inv] >= 3                               # drop sparse floaters
-    n = cnt.size
-    P = np.zeros((n, 3)); C = np.zeros((n, 3))
-    np.add.at(P, inv, pos); np.add.at(C, inv, rgb)
-    P /= cnt[:, None]; C /= cnt[:, None]
-    good = np.bincount(inv[sel], minlength=n) > 0
-    P, C = P[good], C[good]
-    # snap to grid so dots line up like the reference
-    P = (np.floor(P / VOXEL) + 0.5) * VOXEL
+    ground = np.percentile(pos[:, 1], 15)
+    raised = pos[:, 1] > ground + 0.15
+    xz = pos[:, [0, 2]] - CENTER
+    along = np.abs(xz[:, 0] * AXIS[0] + xz[:, 1] * AXIS[1])
+    across = np.abs(-xz[:, 0] * AXIS[1] + xz[:, 1] * AXIS[0])
+    dist = np.maximum(np.maximum(along - HALF_LEN, across - HALF_W), 0)
+    level = np.where(dist < 0.45, 1, np.where(dist < 1.1, 2, 3))
+    level[(dist == 0) & (pos[:, 1] < ground + 2.2)] = 0
+    level[(level > 0) & (alpha <= 110)] = -1          # faint splats only kept on the train
+    Ps, Cs, Rs, Ls = [], [], [], []
+    for lv, vox in enumerate(LEVELS):
+        m = level == lv
+        if not m.any():
+            continue
+        p, c = pos[m], rgb[m]
+        key = np.floor(p / vox).astype(np.int64)
+        _, inv, cnt = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+        inv = inv.ravel()
+        n = cnt.size
+        P = np.zeros((n, 3)); C = np.zeros((n, 3))
+        np.add.at(P, inv, p); np.add.at(C, inv, c)
+        P /= cnt[:, None]; C /= cnt[:, None]
+        good = cnt >= (1 if lv == 0 else 3)
+        P, C = P[good], C[good]
+        Ps.append(P); Cs.append(C); Rs.append(np.full(len(P), FILL[lv] * vox)); Ls.append(np.full(len(P), lv))
+        print(f"  level {lv}: {len(P)} dots")
+    P, C, R, L = (np.concatenate(a) for a in (Ps, Cs, Rs, Ls))
     P[:, 1] -= np.percentile(P[:, 1], 50) - 0.1
     print(f"{len(P)} dots")
-    return P, np.clip(C, 0, 255).astype(np.uint8)
+    return P, np.clip(C, 0, 255).astype(np.uint8), R, L
 
 
 def font(path, px, weight=None):
@@ -87,8 +109,8 @@ def overlay(theme):
            font=font(MONO, 12.5 * U), fill=t["ter"])
     d.text((46 * U, 112 * U), "Shaurya Dogra", font=font(SANS, 56 * U, 620), fill=t["text"])
     f2 = font(SANS, 22 * U, 420)
-    d.text((48 * U, 190 * U), "I solve difficult problems", font=f2, fill=t["sub"])
-    d.text((48 * U, 219 * U), "from AI to hardware.", font=f2, fill=t["sub"])
+    d.text((48 * U, 190 * U), "To live in the future", font=f2, fill=t["sub"])
+    d.text((48 * U, 219 * U), "and build the difference.", font=f2, fill=t["sub"])
     r = 3.5 * U
     d.ellipse((52 * U - r, 290 * U - r, 52 * U + r, 290 * U + r), fill=ACCENT)
     d.text((64 * U, 282 * U), "computer engineering student", font=font(MONO, 12.5 * U), fill=t["ter"])
@@ -97,9 +119,9 @@ def overlay(theme):
     return ov
 
 
-def render(P, C, theme, ov):
+def render(P, C, R, L, theme, ov):
     t = THEMES[theme]
-    cx, cy, f = 650 * U, 178 * U, 225 * U
+    cx, cy, f = 640 * U, 175 * U, 285 * U
     pitch = -0.38
     dist = 6.2
     frames = []
@@ -117,14 +139,16 @@ def render(P, C, theme, ov):
         ok = z > 0.5
         sx = cx + f * x[ok] / z[ok]
         sy = cy - f * y[ok] / z[ok]
-        rad = 0.42 * VOXEL * f / z[ok]
+        rad = np.minimum(R[ok] * f / z[ok], 2.6 * U)
+        dim = np.array(DIM)[L[ok]]
         col = C[ok]
         depth = z[ok]
         order = np.argsort(-depth)
         img = Image.new("RGB", (W, H), t["bg"])
         d = ImageDraw.Draw(img)
         # atmospheric fade toward background with depth
-        k = np.clip((depth - (dist - 3)) / 6, 0, 0.65)[:, None]
+        k = np.clip((depth - (dist - 3)) / 6, 0, 0.65)
+        k = (dim + (1 - dim) * k)[:, None]
         col = (col * (1 - k) + np.array(t["bg"]) * k).astype(np.uint8)
         for j in order:
             rr = rad[j]
@@ -137,7 +161,7 @@ def render(P, C, theme, ov):
         frames.append(bgimg.resize((OUT_W, OUT_H), Image.LANCZOS))
         if i % 16 == 0:
             print(f"  {theme} frame {i}/{FRAMES}")
-    path = os.path.join(OUT, f"splat-{theme}.webp")
+    path = os.path.join(OUT, f"train-{theme}.webp")
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=MS, loop=0,
                    quality=82, method=6, lossless=False)
     frames[0].save(os.path.join(OUT, f"splat-{theme}-still.png"))
@@ -145,6 +169,6 @@ def render(P, C, theme, ov):
 
 
 if __name__ == "__main__":
-    P, C = load(sys.argv[1])
+    P, C, R, L = load(sys.argv[1])
     for th in sys.argv[2:] or THEMES:
-        render(P, C, th, overlay(th))
+        render(P, C, R, L, th, overlay(th))

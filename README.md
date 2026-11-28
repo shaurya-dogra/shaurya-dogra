@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/splat-dark.webp"/>
-  <source media="(prefers-color-scheme: light)" srcset="assets/splat-light.webp"/>
-  <img src="assets/splat-dark.webp" width="100%" alt="Shaurya Dogra. I solve difficult problems from AI to hardware."/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/train-dark.webp"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/train-light.webp"/>
+  <img src="assets/train-dark.webp" width="100%" alt="Shaurya Dogra. To live in the future and build the difference."/>
 </picture>
 
 Computer engineering student working on physical AI. I build systems that have to make sense of the real world: a UGV that navigates without GPS or lidar, smart glasses that keep construction crews safe, a wearable rig that turns first-person video into robot training data, and a pipeline that turns one drone flight into a georeferenced 3D model.
@@ -22,7 +22,7 @@ Physical AI track winner at an IIT India hackathon · All India Rank 3 at Cogni 
 
 ## Activity
 
-<img src="profile-3d-contrib/profile-night-view.svg" width="100%" alt="3D contribution graph"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"/><img src="assets/activity-dark.svg" width="100%" alt="Contributions in the last year, one dot per day"/></picture>
 
 <details>
 <summary>More repos</summary>
